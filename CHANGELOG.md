@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-03
+
 ### Fixed
 
 - Small dark features keep their own hue instead of taking an ink colour of
