@@ -6,6 +6,14 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Small dark features keep their own hue instead of taking an ink colour of
+  another hue: Big Buck Bunny's eyes and mouth are no longer green (#3). Colour
+  error drops on the benchmark (photos 3.87 to 3.72, digital art 2.79 to 2.71,
+  cartoons 1.51 to 1.48); one photo's outlines score now falls just under
+  vtracer's, so tinytrace beats it on all three scores on 16 of 23, not 17.
+
 ## [0.1.2] - 2026-11-28
 
 ### Changed

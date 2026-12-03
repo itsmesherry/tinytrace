@@ -121,3 +121,21 @@ def test_search_finds_the_finest_tolerance_that_fits() -> None:
     assert svg is not None and 0.98 * 50_000 <= len(svg) <= 50_000
     assert _search(build, 10) is None  # even the coarsest is over
     assert _search(lambda s: "x", 50_000) == "x"  # everything fits: the finest is kept
+
+
+def test_small_dark_features_keep_their_hue() -> None:
+    # Most of the ink is dark green grass; two small brown eyes must not take a green ink colour (#3).
+    from tinytrace.core import _prepare
+
+    img = np.full((450, 800, 3), 235, np.uint8)
+    img[300:] = (60, 170, 90)
+    greens = [(38, 61, 40), (63, 89, 67), (82, 108, 85)]  # BGR: muted dark greens, as in Big Buck Bunny's grass
+    for x in range(0, 800, 9):
+        cv2.line(img, (x, 450), (x + 12, 310), greens[x % 3], 2)
+    for cx in (360, 440):
+        cv2.circle(img, (cx, 150), 6, (100, 94, 116), 2)  # BGR: the bunny's brownish-grey eye rims
+    lbl, centers, inks = _prepare(img, 40)
+    assert inks and (centers[-inks:, 1] < 124).any(), "the grass should have green ink"
+    for cx in (360, 440):  # 800 wide is worked on at 1920: x2.4
+        eye = lbl[340:381, round(cx * 2.4) - 20 : round(cx * 2.4) + 21]  # the whole rim and its inside
+        assert (centers[eye, 1] >= 124).all(), "an eye pixel is green (OpenCV Lab: a* < 128 is green)"

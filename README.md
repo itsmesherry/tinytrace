@@ -53,11 +53,11 @@ On 23 pictures tinytrace was not tuned on:
 
 | Pictures | Colour error ↓ | Shape match ↑ | Outlines kept ↑ |
 | --- | :---: | :---: | :---: |
-| Cartoons (6) | **1.51** vs 2.08 | **0.98** vs 0.97 | **0.95** vs 0.89 |
-| Digital art (4) | **2.79** vs 7.47 | **0.91** vs 0.82 | **0.71** vs 0.48 |
-| Photos (13) | **3.87** vs 8.92 | **0.89** vs 0.75 | **0.71** vs 0.47 |
+| Cartoons (6) | **1.48** vs 2.08 | **0.98** vs 0.97 | **0.95** vs 0.89 |
+| Digital art (4) | **2.71** vs 7.47 | **0.91** vs 0.82 | **0.70** vs 0.48 |
+| Photos (13) | **3.72** vs 8.92 | **0.89** vs 0.75 | **0.70** vs 0.47 |
 
-Per picture, tinytrace scored better on all three on 17 of the 23, and had the
+Per picture, tinytrace scored better on all three on 16 of the 23, and had the
 lower colour error on 19. vtracer was a little more accurate in colour on four
 very flat cartoons, where it needs far fewer characters. Colour error is the
 mean CIE Lab difference after a light blur (about 2 is barely visible), shape
