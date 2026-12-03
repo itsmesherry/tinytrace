@@ -10,7 +10,7 @@ want to pick one up.
       gain: tracing without the smoothing step, merging near-identical colours,
       true-average colours per shape, and picking between variants by an
       internal error measure (it picked the worse one) ([#2](https://github.com/itsmesherry/tinytrace/issues/2))
-- [ ] Keep small dark features their own colour: Big Buck Bunny's eyes come out
+- [x] Keep small dark features their own colour: Big Buck Bunny's eyes came out
       with a greenish tint from the ink colours
       ([#3](https://github.com/itsmesherry/tinytrace/issues/3))
 - [ ] Reduce visible banding in smooth gradients such as skies, for example by

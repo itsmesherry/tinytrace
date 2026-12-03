@@ -202,8 +202,10 @@ def _prepare(src: NDArray[np.uint8], colors: int) -> tuple[NDArray[np.int32], ND
     # Each ink colour from the darker half of its group, so lines don't wash out.
     groups = [px[il == j] for j in range(INKS)]
     ic = np.array([np.median(g[g[:, 0] <= np.median(g[:, 0])], 0) if len(g) else ic[j] for j, g in enumerate(groups)])
-    # Edge pixels that only looked dark next to something brighter keep their fill colour.
+    # Edge pixels that only looked dark next to something brighter keep their fill colour, and so do dark pixels of
+    # another hue than their ink: brown eyes in a picture whose ink is mostly dark grass must not turn green.
     il[np.sqrt(((px - ic[il]) ** 2).sum(1)) > 45] = -1
+    il[np.sqrt(((px[:, 1:] - ic[il, 1:]) ** 2).sum(1)) > 12] = -1
     inkl = np.zeros(lbl.shape, np.uint8)
     inkl[ink] = il + 1
     # Thin lines from a big picture get a pixel thicker, so they stay solid strokes rather than dotted ones.
